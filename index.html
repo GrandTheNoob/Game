@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101923" />
+  <title>CityBlock 3D — свободная поездка</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="game">
+    <canvas id="scene" tabindex="0" aria-label="3D игровой мир"></canvas>
+
+    <section class="hud" id="hud" aria-live="polite">
+      <div class="brand">
+        <span class="brand-mark">CB</span>
+        <span><strong>CITYBLOCK</strong><small>FREE DRIVE</small></span>
+      </div>
+      <div class="status">
+        <div class="status-label" id="modeLabel">ПЕШКОМ</div>
+        <div class="speed"><span id="speedValue">0</span><small>КМ/Ч</small></div>
+      </div>
+    </section>
+
+    <div class="bottom-hints" id="hints">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> движение (любая раскладка)</span>
+      <span><kbd>SHIFT</kbd> бег</span>
+      <span><kbd>E</kbd> сесть / выйти</span>
+      <span><kbd>ПКМ</kbd> + мышь — камера</span>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <section class="mobile-controls" id="mobileControls" aria-label="Сенсорное управление">
+      <div class="stick-zone" id="stickZone">
+        <div class="stick-ring"><div class="stick-knob" id="stickKnob"></div></div>
+        <span class="stick-caption">ДВИЖЕНИЕ</span>
+      </div>
+      <div class="touch-actions">
+        <button class="touch-btn sprint-btn" id="sprintButton" type="button">БЕГ</button>
+        <button class="touch-btn action-btn" id="actionButton" type="button">E<br><small>АВТО</small></button>
+      </div>
+      <div class="camera-caption" id="cameraCaption">Проведи пальцем справа — камера</div>
+    </section>
+
+    <section class="intro" id="intro">
+      <div class="intro-card">
+        <div class="eyebrow">НЕБОЛЬШОЙ 3D SANDBOX</div>
+        <h1>CITY<span>BLOCK</span></h1>
+        <p class="lead">Небольшой город, твой персонаж и Honda Civic Type R. Просто исследуй улицы и катайся.</p>
+        <div class="feature-row">
+          <div><b>01</b><span>Свободное<br>перемещение</span></div>
+          <div><b>02</b><span>Вождение<br>автомобиля</span></div>
+          <div><b>03</b><span>3D-город<br>и звуки</span></div>
+        </div>
+        <button id="startButton" type="button">НАЧАТЬ ИГРУ <span>→</span></button>
+        <p class="fineprint">WASD (любая раскладка) — движение · SHIFT — бег · E — автомобиль · ПКМ + мышь — обзор</p>
+      </div>
+    </section>
+
+    <div class="loading" id="loading">Загружаем город<span class="dots">...</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
